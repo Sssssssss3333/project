@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Text Summarization Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="theme-switch-wrapper">
+        <label class="theme-switch" for="checkbox">
+            <input type="checkbox" id="checkbox" />
+            <div class="slider round">
+                <i class="fas fa-sun"></i>
+                <i class="fas fa-moon"></i>
+            </div>
+        </label>
+    </div>
+
+    <header class="header">
+        <div class="container">
+            <h1><i class="fas fa-brain"></i> AI Text Summarization Platform</h1>
+            <p>Paste your text or upload a PDF to get an AI-powered summary instantly.</p>
+            <div class="user-badge">
+                <span>Welcome, <strong>{{ username }}</strong>!</span>
+                <span style="margin: 0 10px; opacity: 0.5;">|</span>
+                <a href="{{ url_for('logout') }}"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="input-section card">
+            <form id="summarize-form" enctype="multipart/form-data">
+                <div class="input-group">
+                    <label for="text-input">Text Input</label>
+                    <textarea id="text-input" name="text" placeholder="Paste your article, notes, or research content here..." rows="8"></textarea>
+                    <div class="word-count">Words: <span id="word-count-display">0</span></div>
+                </div>
+
+                <div class="input-group">
+                    <label for="pdf-upload">Or Upload PDF</label>
+                    <div class="file-upload-wrapper">
+                        <input type="file" id="pdf-upload" name="file" accept=".pdf">
+                        <div class="file-upload-visual">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span id="file-name">Choose a PDF or drag it here</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="options-group input-group">
+                    <label for="summary-length">Summary Length</label>
+                    <select id="summary-length" name="length">
+                        <option value="short">Short (2-3 sentences)</option>
+                        <option value="medium" selected>Medium (Paragraph)</option>
+                        <option value="detailed">Detailed (Bullet points & Key info)</option>
+                    </select>
+                </div>
+
+                <button type="submit" id="submit-btn" class="btn-primary">
+                    <span>Summarize Now</span>
+                    <i class="fas fa-magic"></i>
+                </button>
+            </form>
+        </section>
+
+        <!-- Loading Indicator -->
+        <div id="loading" class="loading-container hidden">
+            <div class="spinner"></div>
+            <p>AI is generating your summary...</p>
+        </div>
+
+        <!-- Error Message Container -->
+        <div id="error-container" class="card hidden" style="border-left: 4px solid var(--error-color); margin-bottom: 20px;">
+            <h3 style="color: var(--error-color); margin-bottom: 10px;"><i class="fas fa-exclamation-circle"></i> Error</h3>
+            <p id="error-message" style="color: var(--text-color); font-size: 0.95rem;"></p>
+        </div>
+
+        <!-- Results Section -->
+        <section id="result-section" class="result-section card hidden">
+            <h2>Summary Result</h2>
+            <div class="result-actions">
+                <button id="copy-btn" class="btn-secondary" title="Copy to clipboard">
+                    <i class="fas fa-copy"></i> Copy
+                </button>
+                <button id="download-btn" class="btn-secondary" title="Download summary as text file">
+                    <i class="fas fa-download"></i> Download
+                </button>
+            </div>
+            <div id="summary-content" class="summary-content">
+                <!-- Summary will appear here -->
+            </div>
+            
+            <div class="extracted-preview">
+                <h3>Extracted Text Preview</h3>
+                <p id="extracted-text-content" class="preview-text"></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Student Project | Built with Flask & OpenAI</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
